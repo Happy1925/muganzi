@@ -86,11 +86,12 @@
           opacity: 0;
         }
       }
-      #noBtn {
-        position: absolute;
-        transition: 0.05s ease;
-        cursor: pointer;
-      }
+      
+        #noBtn {
+    transition: left 0.08s ease, top 0.08s ease;
+    touch-action: none;
+}
+      
     </style>
 </head>
 <body>
@@ -126,11 +127,24 @@
       }
     }
         
-        noBtn.addEventListener('mouseenter', function(){
-            const randomX = Math.random() * 300 - 150;
-            const randomY = Math.random() * 300 - 150;
-            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
-        });
+     function moveNoButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+noBtn.addEventListener('mouseenter', moveNoButton);
+
+noBtn.addEventListener('touchstart', function(event) {
+    event.preventDefault();
+    moveNoButton();
+}, { passive: false });
         
         yesBtn.addEventListener('click', function(e){
             e.preventDefault();
