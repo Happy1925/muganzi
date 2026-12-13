@@ -91,14 +91,24 @@
     transition: left 0.08s ease, top 0.08s ease;
     touch-action: none;
 }
-      
+   
+
+.btn a:nth-child(2) {
+    position: absolute;
+    transition: left 0.05s linear, top 0.05s linear;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 1000;
+}
+
     </style>
 </head>
 <body>
     
     <div class="content-wrapper">
         <div class="card">
-            <img src="https://i.postimg.cc/7Z05ddJM/OIP.jpg" alt="Valentine" class="card-image">
+            <img src="https://i.postimg.cc/6Q74zqLQ/meme.gif" alt="Valentine" class="card-image">
             <h3>Will you do me the honour of being my boyfriend ??😍</h3>
           <div class="btn">
             <a href="yes.html">Yes🥰</a>
@@ -127,24 +137,34 @@
       }
     }
         
-     function moveNoButton() {
-    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
-    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+   
+function moveNoButton() {
+    const padding = 20;
 
-    const randomX = Math.random() * maxX;
-    const randomY = Math.random() * maxY;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const randomX = padding + Math.random() * Math.max(0, maxX - padding);
+    const randomY = padding + Math.random() * Math.max(0, maxY - padding);
 
     noBtn.style.position = "fixed";
     noBtn.style.left = randomX + "px";
     noBtn.style.top = randomY + "px";
+    noBtn.style.transform = "none";
 }
 
-noBtn.addEventListener('mouseenter', moveNoButton);
 
-noBtn.addEventListener('touchstart', function(event) {
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("touchstart", function(event) {
     event.preventDefault();
     moveNoButton();
 }, { passive: false });
+
+noBtn.addEventListener("click", function(event) {
+    event.preventDefault();
+    moveNoButton();
+});
+
         
         yesBtn.addEventListener('click', function(e){
             e.preventDefault();
